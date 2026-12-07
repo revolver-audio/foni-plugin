@@ -122,17 +122,18 @@ section { padding: 96px 0 0; }
 .shot { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0,0,0,.7); }
 
 /* knobs */
-.knobs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-.knob { padding: 28px 26px; background: var(--panel); border-right: 1px solid var(--line); }
+.knobs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.knob { padding: 26px 20px; background: var(--panel); border-right: 1px solid var(--line); }
 .knob:last-child { border-right: 0; }
 .knob h3 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
 .knob .range { font-family: var(--mono); font-size: 13px; color: var(--mint); margin-bottom: 12px; }
 .knob p { margin: 0; color: #d8d0c3; font-size: 16px; }
 .knob-img { margin-top: 24px; border-radius: 6px; border: 1px solid var(--line); }
+@media (max-width: 1100px) and (min-width: 861px) { .knobs { grid-template-columns: repeat(3, 1fr); } .knob { border-bottom: 1px solid var(--line); } }
 @media (max-width: 860px) { .knobs { grid-template-columns: 1fr; } .knob { border-right: 0; border-bottom: 1px solid var(--line); } .knob:last-child { border-bottom: 0; } }
 
 /* chain */
-.chain { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; counter-reset: stage; }
+.chain { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; counter-reset: stage; }
 .chain li { background: var(--ink); padding: 22px 20px 24px; counter-increment: stage; position: relative; }
 .chain li::before { content: counter(stage, decimal-leading-zero); font-family: var(--mono); font-size: 12px; color: var(--coral); display: block; margin-bottom: 10px; }
 .chain b { display: block; font-size: 17px; margin-bottom: 4px; }
@@ -252,7 +253,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: 
           <p>Most voice chains need six plugins and a loudness meter you have to read. FONI is one plugin that already knows where the voice is going. The live display shows what came in, what goes out and where the target sits, so you can see it working.</p>
         </div>
       </div>
-      <div class="shot"><img src="img/foni-ui.png" width="1410" height="840" alt="The FONI plugin window: a large loudness history display with a coral output line sitting on the green target line, input and output meters on the right, three knobs and activity meters below."></div>
+      <div class="shot"><img src="img/foni-ui.png" width="1410" height="1002" alt="The FONI plugin window: a loudness history display with a coral output line sitting on the green target line, the Auto EQ panel showing less mud and boxiness and more air, input and output meters on the right, five knobs and activity meters below."></div>
     </div>
   </section>
 
@@ -312,14 +313,24 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: 
   <section>
     <div class="wrap">
       <div class="sec-head">
-        <div class="tick">02 · Three knobs</div>
+        <div class="tick">02 · Five knobs</div>
         <div><h2>Everything else is automatic.</h2></div>
       </div>
       <div class="knobs">
         <div class="knob">
-          <h3>Amount</h3>
+          <h3>Leveling</h3>
           <div class="range num">0–100 %</div>
-          <p>How much FONI does. Leveling, compression, de-essing and noise cleanup move together, so 50&nbsp;% is a natural voice and 100&nbsp;% is radio-tight.</p>
+          <p>How even and controlled the voice is. Leveling, compression and de-essing move together, so 50&nbsp;% is a natural voice and 100&nbsp;% is radio-tight.</p>
+        </div>
+        <div class="knob">
+          <h3>Noise</h3>
+          <div class="range num">0–30 dB</div>
+          <p>How far room noise, hiss and hum go down, between phrases and under the voice. The voice stays natural.</p>
+        </div>
+        <div class="knob">
+          <h3>Auto EQ <span class="num" style="font-size:.7em;opacity:.7">new</span></h3>
+          <div class="range num">0–100 %</div>
+          <p>Balances the tone for you: less mud and boxiness, presence and air only where the voice lacks them, and a low cut right under the voice. The display shows every move in plain words.</p>
         </div>
         <div class="knob">
           <h3>Brightness</h3>
@@ -332,7 +343,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: 
           <p>Choose Apple Podcasts, YouTube, Speech or Broadcast and FONI lands there, with a true-peak ceiling of −1&nbsp;dBTP by default. A green dot tells you when you are on target.</p>
         </div>
       </div>
-      <img class="knob-img" src="img/foni-knobs.png" width="760" height="288" alt="Close-up of the three FONI knobs: Amount with a coral ring, Brightness with a cream ring, Target with a green ring, each with a brushed aluminium cap.">
     </div>
   </section>
 
@@ -341,7 +351,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: 
       <div class="sec-head">
         <div class="tick">03 · Signal path</div>
         <div>
-          <h2>Eight stages, tuned for speech.</h2>
+          <h2>Nine stages, tuned for speech.</h2>
           <p>Each stage knows it is processing a voice. The leveler holds still when nobody is talking, the de-esser listens to the ratio of S to voice instead of a fixed threshold, and the limiter catches peaks between samples.</p>
         </div>
       </div>
@@ -349,8 +359,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: 
         <li><b>Low cut</b><span>4th-order filter, 60–120 Hz. Rumble, desk thumps and handling noise out.</span></li>
         <li><b>Leveler</b><span>Slow gain riding in LUFS. Lifts quiet passages, brings loud ones down, freezes in pauses.</span></li>
         <li><b>Noise cleanup</b><span>Turns down steady room noise, hiss and hum, between phrases and under the voice, so they are not lifted along with it. Leave it off in a quiet room.</span></li>
+        <li><b>Auto EQ</b><span>Compares the voice with how natural speech is balanced and corrects what is off, slowly for the overall tone and word by word for resonances that stick out.</span></li>
         <li><b>Compressor</b><span>Soft knee, program-dependent release. Body and glue without pumping.</span></li>
-        <li><b>Brightness</b><span>Presence at 4 kHz and an air shelf at 10 kHz on one bipolar control.</span></li>
+        <li><b>Brightness</b><span>Presence at 3 kHz and an air shelf at 8 kHz on one bipolar control.</span></li>
         <li><b>De-esser</b><span>Relative detection, split-band cut. Works the same on a whisper and a shout.</span></li>
         <li><b>Loudness trim</b><span>Lands the output on your chosen LUFS target.</span></li>
         <li><b>True-peak limiter</b><span>3 ms look-ahead with inter-sample peak detection. Never over the ceiling.</span></li>
@@ -369,7 +380,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: 
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Measurement</th><th class="num">Input</th><th class="num">Amount 0 %</th><th class="num">Amount 50 %</th><th class="num">Amount 100 %</th></tr></thead>
+          <thead><tr><th>Measurement</th><th class="num">Input</th><th class="num">Leveling 0 %</th><th class="num">Leveling 50 %</th><th class="num">Leveling 100 %</th></tr></thead>
           <tbody>
             <tr><td>Level spread between phrases</td><td class="num">26.0 dB</td><td class="num">16.9 dB</td><td class="num">9.9 dB</td><td class="num good">5.1 dB</td></tr>
             <tr><td>Sibilants relative to vowels</td><td class="num">+3.0 dB</td><td class="num">+0.9 dB</td><td class="num">−0.6 dB</td><td class="num good">−1.2 dB</td></tr>
@@ -427,13 +438,13 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: 
         <div class="card">
           <h3>Windows</h3>
           <ul>
-            <li>Run <em>FONI-0.9.6-Windows-Setup.exe</em> and tick the formats you want. If OBS Studio is installed, it can also add <a href="guides/obs.html">OBS support</a>.</li>
+            <li>Run <em>FONI-0.9.7-Windows-Setup.exe</em> and tick the formats you want. If OBS Studio is installed, it can also add <a href="guides/obs.html">OBS support</a>.</li>
             <li>VST3 goes to <code>C:\Program Files\Common Files\VST3</code>, CLAP to <code>C:\Program Files\Common Files\CLAP</code>, the standalone app to <code>C:\Program Files\Revolver Audio\FONI</code>.</li>
             <li>If SmartScreen appears, choose <em>More info → Run anyway</em>.</li>
           </ul>
           <h3 style="margin-top:24px">macOS</h3>
           <ul>
-            <li>Open <em>FONI-0.9.6-macOS.pkg</em> and pick the formats.</li>
+            <li>Open <em>FONI-0.9.7-macOS.pkg</em> and pick the formats.</li>
             <li>VST3, AU and CLAP go to <code>/Library/Audio/Plug-Ins</code>, the app to <code>/Applications</code>.</li>
             <li>If the installer is blocked, open <em>System Settings → Privacy &amp; Security</em> and click <em>Open Anyway</em>. <a href="guides/install.html#mac">Step by step</a>.</li>
           </ul>
@@ -448,6 +459,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: 
           </ul>
           <h3 style="margin-top:24px" id="changelog">Changelog</h3>
           <ul>
+            <li><b>0.9.7</b> · 7 Dec 2026 · <b>Auto EQ:</b> a new knob that balances the tone of the voice (less mud and boxiness, presence and air where they are missing, a low cut right under the voice) and shows every move on a new display. <b>Noise</b> now has its own knob, and noise cleanup is cleaner on the voice. <b>Amount is now called Leveling.</b> Brightness reaches further. Larger window, same on Windows and Mac.</li>
             <li><b>0.9.6</b> · 1 Dec 2026 · <b>macOS gets everything from 0.9.5:</b> real Noise cleanup, the new de-esser and plosive control, and File mode in the standalone app (Apple Silicon and Intel). Standalone app on both systems: drop a recording on the strip under the header to open it in File mode.</li>
             <li><b>0.9.5</b> · 24 Nov 2026 · <b>Noise cleanup</b> (was Pause cleanup) now really lowers room noise, hiss and hum, also under the voice. Smoother compression, better de-essing and plosive control, clearer voice on laptop and budget mics. Standalone app: new <b>File mode</b> to open a recording, see its waveform, get suggested settings, process it and export WAV, AIFF, FLAC or OGG. Windows installer can add <a href="guides/obs.html">OBS Studio support</a>. Windows first; the macOS build follows in early December.</li>
             <li><b>0.9.4</b> · 18 Nov 2026 · <em>Before</em> button: hear the original at the same loudness as the output (level-matched A/B). <em>ACX</em> view: live RMS, peak and noise floor against the ACX audiobook limits, with a suggested Target when the RMS is out of range. <b>Mac fix:</b> FONI now runs on Intel Macs too; 0.9.1–0.9.3 were built for Apple Silicon only.</li>
@@ -505,14 +517,14 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: 
       <div>
         <h2>Free while in beta. Download now.</h2>
         <p>FONI 0.9 beta is free for Windows 10/11 and macOS 11+. The installer lets you pick VST3, CLAP, AU (Mac) and the standalone app. Version 1.0 follows in early 2027; beta users will hear about it first.</p>
-        <p class="small"><b>New in 0.9.6:</b> now the same on Windows and Mac. Real <em>Noise cleanup</em> for room noise and hum, a cleaner sound on laptop mics, and a <em>File mode</em> in the standalone app: drop in a recording, get suggested settings, export. Works in <a href="guides/obs.html">OBS Studio</a> too. <a href="guides/manual.html">What every control does</a>.</p>
+        <p class="small"><b>New in 0.9.7:</b> <em>Auto EQ</em> balances the tone of the voice and shows what it fixes (mud, boxiness, harshness, missing air), <em>Noise</em> gets its own knob, and the window is larger. Still in the standalone app: <em>File mode</em> to open a recording, get suggested settings and export. Works in <a href="guides/obs.html">OBS Studio</a> too. <a href="guides/manual.html">What every control does</a>.</p>
         <p class="small">Tried it? <a href="https://docs.google.com/forms/d/e/1FAIpQLSd2Vu0lhPTQ5qShulUdig0Zhz8NmGvMvJh4G_ELlXIUwY4lPg/viewform" target="_blank" rel="noopener">Tell us what you think</a>.</p>
         <p class="small">New to loudness? Read <a href="guides/podcast-loudness-lufs.html">How to hit −16 LUFS for Apple Podcasts (and −14 for Spotify / YouTube)</a>. Recording an audiobook? See <a href="guides/acx-audacity.html">How to pass ACX in Audacity with free tools</a>. Using Auphonic? See <a href="guides/auphonic-alternative.html">FONI vs Auphonic, honestly compared</a>. Streaming? See <a href="guides/obs.html">How to use FONI in OBS Studio</a>.</p>
         <p class="small">Made in Greece by Revolver Audio.</p>
       </div>
       <div class="dl-buttons">
-        <a class="cta" href="https://github.com/revolver-audio/foni-plugin/releases/download/v0.9.6-beta/FONI-0.9.6-Windows-Setup.exe">Download for Windows <span class="num">0.9.6 · 14.6 MB · .exe</span></a>
-        <a class="cta" href="https://github.com/revolver-audio/foni-plugin/releases/download/v0.9.6-beta/FONI-0.9.6-macOS.pkg">Download for macOS <span class="num">0.9.6 · 19.3 MB · .pkg</span></a>
+        <a class="cta" href="https://github.com/revolver-audio/foni-plugin/releases/download/v0.9.7-beta/FONI-0.9.7-Windows-Setup.exe">Download for Windows <span class="num">0.9.7 · 14.6 MB · .exe</span></a>
+        <a class="cta" href="https://github.com/revolver-audio/foni-plugin/releases/download/v0.9.7-beta/FONI-0.9.7-macOS.pkg">Download for macOS <span class="num">0.9.7 · 19.5 MB · .pkg</span></a>
         <a class="cta ghost" href="https://www.musehub.com/plugin/foni?utm_medium=AFF&amp;utm_source=website&amp;utm_campaign=MH_WW_AFF_WS_WEB_ALL_011226_REVOLVERAUDIO" target="_blank" rel="noopener">Download with MuseHub <span class="num">Windows · auto-updates</span></a>
         <p class="small" style="margin:4px 0 0">Windows: if SmartScreen appears, choose <em>More info → Run anyway</em>. macOS: if the installer is blocked, open <em>System Settings → Privacy &amp; Security</em> and click <em>Open Anyway</em>. Signed installers are coming. <a href="guides/install.html">Step-by-step install help</a>.</p>
       </div>

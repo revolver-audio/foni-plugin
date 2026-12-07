@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FONI user guide: every knob, button and meter explained · FONI</title>
-<meta name="description" content="What every control in the free FONI voice leveler does: Amount, Brightness, Target, the activity meters, Before, ACX check, Low cut, Ceiling, Noise cleanup, A/B and more.">
+<meta name="description" content="What every control in the free FONI voice leveler does: Leveling, Noise, Auto EQ, Brightness, Target, the activity meters, Before, ACX check, Low cut, Ceiling, Noise cleanup, A/B and more.">
 <link rel="canonical" href="https://revolver-audio.github.io/foni-plugin/guides/manual.html">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,8 +48,8 @@ footer { color:var(--dim); font-size:14px; padding:48px 22px 40px; }
   <p class="lede">Every knob, button and meter, in the order you meet them. If you only read one line: put FONI on the voice track, pick a preset, choose where you publish under Target, and press play.</p>
 
   <figure>
-    <img src="../img/foni-guide.jpg" alt="The FONI plugin window with numbered markers on every control" width="2160" height="1288">
-    <figcaption>FONI 0.9.4 with the <em>Podcast – Natural</em> preset, playing a real voice recording. The numbers match the list below.</figcaption>
+    <img src="../img/foni-guide.jpg" alt="The FONI plugin window with numbered markers on every control" width="2160" height="1535">
+    <figcaption>FONI 0.9.7 with the <em>Podcast – Natural</em> preset, playing a real voice recording. The numbers match the list below.</figcaption>
   </figure>
 
   <h2>Top bar</h2>
@@ -67,14 +67,17 @@ footer { color:var(--dim); font-size:14px; padding:48px 22px 40px; }
     <div class="item"><span class="n">7</span><dt>Loudness history</dt><dd><p>The last 11 seconds. The <b>orange line</b> is FONI's output and the <b>dotted line</b> is the input, both as momentary loudness (400 ms). The <b>green line</b> is your Target. The thin ticks along the bottom show gain reduction from the compressor, de-esser and limiter. When FONI is working well the orange line hugs the target while the dotted line wanders.</p></dd></div>
     <div class="item"><span class="n">8</span><dt>Short-term LUFS</dt><dd><p>The output loudness over the last 3 seconds, the number most loudness meters show while you play.</p></dd></div>
     <div class="item"><span class="n">9</span><dt>IN · OUT · GR meters</dt><dd><p>Input and output loudness with a short peak hold, plus total gain reduction. The thin green line across the IN and OUT meters is the Target.</p></dd></div>
+    <div class="item"><span class="n">10</span><dt>Auto EQ panel</dt><dd><p>Shows what Auto EQ is doing to the tone of the voice, in plain words and as a curve from 40 Hz to 14 kHz. Coral means a cut, mint means a lift. The regions light up with their correction in dB: <b>BOOM</b>, <b>MUD</b>, <b>BOXY</b>, <b>NASAL</b>, <b>HARSH</b>, <b>SIBILANCE</b> and <b>AIR</b> (when a region is lifted it is named for what it adds, such as <em>BODY</em> or <em>PRESENCE</em>). The list on the left names the biggest moves, for example <em>Less boxiness −3.1 dB</em>, and the low cut under the voice. <em>Listening to the voice…</em> means it is still learning; <em>Balanced: nothing to fix</em> means the voice needs no correction.</p></dd></div>
   </dl>
 
   <h2>Main controls</h2>
   <dl>
-    <div class="item"><span class="n">10</span><dt>Amount</dt><dd><p>How much FONI does. The leveler, compressor, de-esser and noise cleanup all move together: at 0% FONI levels gently (up to ±6 dB) with light compression; at 100% it rides the voice up to ±18 dB, compresses firmly and turns room noise down further.</p><p class="tip">Start around 40–50% and adjust by ear. Raise it for uneven speakers or remote guests, lower it for performances you want to keep dynamic.</p></dd></div>
-    <div class="item"><span class="n">11</span><dt>Brightness</dt><dd><p>Presence (around 4 kHz) and air (above 10 kHz). Turn right for a clearer, more forward voice; left for a warmer, softer one. The de-esser follows, so brighter settings also tame more S sounds.</p></dd></div>
-    <div class="item"><span class="n">12</span><dt>Target and platform</dt><dd><p>The loudness FONI brings the output to, in LUFS. Pick where you publish from the list below the knob: <em>Apple Podcasts −16</em>, <em>YouTube / Spotify −14</em>, <em>Speech (AES) −18</em>, <em>Broadcast (EBU) −23</em>. Any other value shows as <em>Custom</em>. Double-click the knob to return to −16.</p><p class="tip">FONI needs about a minute of speech to settle exactly on the target. See <a href="podcast-loudness-lufs.html">which LUFS to use</a>.</p></dd></div>
-    <div class="item"><span class="n">13</span><dt>Activity rows</dt><dd><p>What each stage is doing right now, in dB:</p>
+    <div class="item"><span class="n">11</span><dt>Leveling</dt><dd><p>How even and controlled the voice level is. The leveler, compressor and de-esser move together: at 0% FONI levels gently (up to ±6 dB) with light compression; at 100% it rides the voice up to ±18 dB and compresses firmly. (Called Amount before 0.9.7.)</p><p class="tip">Start around 40–50% and adjust by ear. Raise it for uneven speakers or remote guests, lower it for performances you want to keep dynamic.</p></dd></div>
+    <div class="item"><span class="n">12</span><dt>Noise</dt><dd><p>How far room noise, hiss and hum are turned down, from 0 to 30 dB. Works when the Noise cleanup switch (21) is on. 50–60% suits most rooms; go higher for noisy rooms, lower if the voice starts to sound processed.</p></dd></div>
+    <div class="item"><span class="n">13</span><dt>Auto EQ</dt><dd><p>Balances the tone of the voice automatically. FONI listens to the voice, compares it with how natural speech is balanced, and corrects what is off: it cuts mud and boxiness in the low mids, tames nasal or harsh areas, adds presence and air only if the voice lacks them, and sets a low cut just under the voice to remove rumble it does not need. It also reacts word by word to resonances that stick out. 0% is off; the higher you go, the more it corrects. The panel above (10) shows every move.</p><p class="tip">Start at 50%. Go higher for home and laptop recordings, lower for voices already recorded in a good studio.</p></dd></div>
+    <div class="item"><span class="n">14</span><dt>Brightness</dt><dd><p>Presence (around 3 kHz) and air (above 8 kHz). Turn right for a clearer, more forward voice; left for a warmer, softer one. The de-esser follows, so brighter settings also tame more S sounds.</p></dd></div>
+    <div class="item"><span class="n">15</span><dt>Target and platform</dt><dd><p>The loudness FONI brings the output to, in LUFS. Pick where you publish from the list below the knob: <em>Apple Podcasts −16</em>, <em>YouTube / Spotify −14</em>, <em>Speech (AES) −18</em>, <em>Broadcast (EBU) −23</em>. Any other value shows as <em>Custom</em>. Double-click the knob to return to −16.</p><p class="tip">FONI needs about a minute of speech to settle exactly on the target. See <a href="podcast-loudness-lufs.html">which LUFS to use</a>.</p></dd></div>
+    <div class="item"><span class="n">16</span><dt>Activity rows</dt><dd><p>What each stage is doing right now, in dB:</p>
       <p><b>Leveler</b>: slow gain riding, lifting quiet passages and lowering loud ones (green, can go both ways).<br>
       <b>Compressor</b>: evens out syllables and gives the voice body.<br>
       <b>De-esser</b>: softens harsh S, SH and T sounds.<br>
@@ -84,11 +87,11 @@ footer { color:var(--dim); font-size:14px; padding:48px 22px 40px; }
 
   <h2>Bottom bar</h2>
   <dl>
-    <div class="item"><span class="n">14</span><dt>Integrated · True peak · status</dt><dd><p><b>Integrated</b> is the loudness of everything played since the last Reset, the figure platforms measure. <b>True peak</b> is the highest peak, including peaks between samples; it turns red if it goes above the Ceiling. The status reads <em>Listening</em>, <em>On target</em> (within ±1 LU), <em>Below target</em> or <em>Above target</em>. With <b>ACX</b> on, this area shows the ACX readings instead.</p></dd></div>
-    <div class="item"><span class="n">15</span><dt>Reset</dt><dd><p>Starts the integrated loudness, true peak and ACX readings again. Press it before playing the part you want to measure.</p></dd></div>
-    <div class="item"><span class="n">16</span><dt>Low cut</dt><dd><p>Removes rumble, handling noise and desk thumps below 60, 80, 100 or 120 Hz, or Off. 80 Hz suits most voices; use 100–120 Hz for boomy rooms or close-up mics.</p></dd></div>
-    <div class="item"><span class="n">17</span><dt>Ceiling</dt><dd><p>The maximum true peak: −1 dBTP for podcasts and streaming, −3 dBTP for audiobooks (ACX).</p></dd></div>
-    <div class="item"><span class="n">18</span><dt>Noise cleanup</dt><dd><p>Turns down steady room noise, hiss and hum, between phrases and under the voice, so they are not pushed up along with it. Amount sets how deep it goes. Leave it off in a quiet room. (Called Pause cleanup before 0.9.5.)</p><p class="tip">Noise cleanup and the look-ahead limiter delay the sound by about 25 ms at 48 kHz. DAWs compensate for this automatically; for live use see the <a href="obs.html">OBS guide</a>.</p></dd></div>
+    <div class="item"><span class="n">17</span><dt>Integrated · True peak · status</dt><dd><p><b>Integrated</b> is the loudness of everything played since the last Reset, the figure platforms measure. <b>True peak</b> is the highest peak, including peaks between samples; it turns red if it goes above the Ceiling. The status reads <em>Listening</em>, <em>On target</em> (within ±1 LU), <em>Below target</em> or <em>Above target</em>. With <b>ACX</b> on, this area shows the ACX readings instead.</p></dd></div>
+    <div class="item"><span class="n">18</span><dt>Reset</dt><dd><p>Starts the integrated loudness, true peak and ACX readings again. Press it before playing the part you want to measure.</p></dd></div>
+    <div class="item"><span class="n">19</span><dt>Low cut</dt><dd><p>Removes rumble, handling noise and desk thumps below 60, 80, 100 or 120 Hz, or Off. 80 Hz suits most voices; use 100–120 Hz for boomy rooms or close-up mics.</p></dd></div>
+    <div class="item"><span class="n">20</span><dt>Ceiling</dt><dd><p>The maximum true peak: −1 dBTP for podcasts and streaming, −3 dBTP for audiobooks (ACX).</p></dd></div>
+    <div class="item"><span class="n">21</span><dt>Noise cleanup</dt><dd><p>Turns down steady room noise, hiss and hum, between phrases and under the voice, so they are not pushed up along with it. The Noise knob (12) sets how deep it goes. Leave it off in a quiet room. (Called Pause cleanup before 0.9.5.)</p><p class="tip">Noise cleanup and the look-ahead limiter delay the sound by about 25 ms at 48 kHz. DAWs compensate for this automatically; for live use see the <a href="obs.html">OBS guide</a>.</p></dd></div>
   </dl>
 
   <h2>Good to know</h2>

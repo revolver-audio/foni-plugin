@@ -1,19 +1,22 @@
 # FONI — free voice leveler & finisher
 
 FONI is a voice leveler and finisher plugin for podcast, YouTube and streaming.
-Three knobs (Amount, Brightness, Target) and it lands your voice on the loudness each platform expects:
+Five knobs (Leveling, Noise, Auto EQ, Brightness, Target): it evens out the voice, cleans room noise,
+balances the tone with Auto EQ and lands it on the loudness each platform expects:
 Apple Podcasts −16 LUFS, YouTube/Spotify −14, Speech −18, Broadcast −23.
 
 **Website:** https://revolver-audio.github.io/foni-plugin/
 
 ![FONI](img/foni-ui.png)
 
-## Download (0.9.0 beta, free)
+## Download (0.9.7 beta, free during the beta)
 
 | System | Installer | Formats |
 | --- | --- | --- |
-| Windows 10/11 x64 | [FONI-0.9.3-Windows-Setup.exe](downloads/FONI-0.9.3-Windows-Setup.exe) | VST3, CLAP, Standalone |
-| macOS 11+ (Apple Silicon & Intel) | [FONI-0.9.3-macOS.pkg](downloads/FONI-0.9.3-macOS.pkg) | VST3, AU, CLAP, Standalone |
+| Windows 10/11 x64 | [FONI-0.9.7-Windows-Setup.exe](https://github.com/revolver-audio/foni-plugin/releases/download/v0.9.7-beta/FONI-0.9.7-Windows-Setup.exe) | VST3, CLAP, Standalone (optional OBS support) |
+| macOS 11+ (Apple Silicon & Intel) | [FONI-0.9.7-macOS.pkg](https://github.com/revolver-audio/foni-plugin/releases/download/v0.9.7-beta/FONI-0.9.7-macOS.pkg) | VST3, AU, CLAP, Standalone |
+
+Also on [MuseHub](https://www.musehub.com/plugin/foni) (Windows, with automatic updates). All versions: [Releases](https://github.com/revolver-audio/foni-plugin/releases).
 
 \* AAX loads in Pro Tools once the plugin is signed (coming in a later release).
 

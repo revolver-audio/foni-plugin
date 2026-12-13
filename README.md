@@ -13,12 +13,12 @@ Apple Podcasts −16 LUFS, YouTube/Spotify −14, Speech −18, Broadcast −23.
 
 | System | Installer | Formats |
 | --- | --- | --- |
-| Windows 10/11 x64 | [FONI-0.9.7-Windows-Setup.exe](https://github.com/revolver-audio/foni-plugin/releases/download/v0.9.7-beta/FONI-0.9.7-Windows-Setup.exe) | VST3, CLAP, AAX, Standalone (optional OBS support) |
-| macOS 11+ (Apple Silicon & Intel) | [FONI-0.9.7-macOS.pkg](https://github.com/revolver-audio/foni-plugin/releases/download/v0.9.7-beta/FONI-0.9.7-macOS.pkg) | VST3, AU, CLAP, AAX, Standalone |
+| Windows 10/11 x64 | [FONI-0.9.7-Windows-Setup.exe](https://github.com/revolver-audio/foni-plugin/releases/download/v0.9.7-beta/FONI-0.9.7-Windows-Setup.exe) | VST3, CLAP, Standalone (optional OBS support) |
+| macOS 11+ (Apple Silicon & Intel) | [FONI-0.9.7-macOS.pkg](https://github.com/revolver-audio/foni-plugin/releases/download/v0.9.7-beta/FONI-0.9.7-macOS.pkg) | VST3, AU, CLAP, Standalone |
 
 Also on [MuseHub](https://www.musehub.com/plugin/foni) (Windows, with automatic updates). All versions: [Releases](https://github.com/revolver-audio/foni-plugin/releases).
 
-AAX is included for Pro Tools on both systems.
+\* AAX loads in Pro Tools once the plugin is signed (coming in a later release).
 
 The installers are not code-signed yet:
 - **Windows:** if SmartScreen appears, click *More info → Run anyway*.

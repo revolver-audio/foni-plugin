@@ -55,7 +55,7 @@ footer { color:var(--dim); font-size:14px; padding:48px 22px 40px; }
   <h2>Top bar</h2>
   <dl>
     <div class="item"><span class="n">1</span><dt>ACX</dt><dd><p>Switches the bottom bar to an audiobook check: <b>RMS</b>, <b>Peak</b> and <b>Noise</b> floor of FONI's output since the last Reset, each marked <em>ok</em>, <em>low</em> or <em>high</em> against the ACX limits (RMS −23 to −18 dB, peak below −3 dB, noise floor below −60 dB). After 10 seconds of audio it says <em>in range</em> or <em>out of range</em>, and if the RMS is off it tells you which Target to set. Turns on by itself with the Audiobook preset. Still confirm the exported file with ACX Check; see the <a href="acx-audacity.html">ACX guide</a>.</p></dd></div>
-    <div class="item"><span class="n">2</span><dt>Presets</dt><dd><p>Nine starting points: Podcast – Natural, Podcast – Radio Voice, YouTube Voiceover, Interview Guest / Remote, Live Stream, Audiobook (ACX-style), Broadcast (EBU R128), Deep Voice – Clarity, Gentle Touch. The arrows step through them. A preset only sets the knobs and switches; change anything afterwards.</p></dd></div>
+    <div class="item"><span class="n">2</span><dt>Presets</dt><dd><p>Nine starting points: Podcast – Natural, Podcast – Radio Voice, YouTube Voiceover, Interview Guest / Remote, Live Stream, Audiobook (ACX-style), Broadcast (EBU R128), Deep Voice – Clarity, Gentle Touch. Under <b>By microphone</b>, six more set a good start for your mic: Wireless Lav (DJI, RODE), USB Condenser, Broadcast Dynamic, Budget Dynamic, Laptop Built-in, AirPods / Bluetooth. The arrows step through them. A preset only sets the knobs and switches; change anything afterwards.</p></dd></div>
     <div class="item"><span class="n">3</span><dt>A / B / Copy</dt><dd><p>Two complete sets of settings you can flip between to compare. <em>Copy</em> copies the current one to the other slot. Both are saved with your project.</p></dd></div>
     <div class="item"><span class="n">4</span><dt>Undo / Redo</dt><dd><p>Steps back and forward through your changes.</p></dd></div>
     <div class="item"><span class="n">5</span><dt>Bypass</dt><dd><p>Plays the original signal, latency-compensated and with a short crossfade, so there are no clicks. FONI keeps listening while bypassed, so it is ready when you switch back.</p></dd></div>
@@ -98,7 +98,8 @@ footer { color:var(--dim); font-size:14px; padding:48px 22px 40px; }
   <div class="box">
     <p><b>Where to put it:</b> on the voice track, after any noise reduction and before music or effects. One instance per voice works best for interviews.</p>
     <p><b>Latency:</b> 3 ms (the limiter's look-ahead). FONI reports it to your app, which compensates automatically.</p>
-    <p><b>Window size:</b> drag the bottom-right corner; FONI remembers the size.</p>
+    <p><b>Window size:</b> the first time, FONI opens at a size that fits your screen. Drag the bottom-right corner, or right-click the header for <em>Fit to screen</em> or 75–200 %. FONI remembers the size, but never opens larger than the screen it is on.</p>
+    <p><b>Tone ref (standalone, File mode):</b> click <em>Tone ref…</em> and choose a recording whose voice tone you like (at least 5 seconds). Auto EQ then moves the voice toward that tone above about 250 Hz; the low end stays the voice's own. Choose <em>Use FONI's own tone</em> to go back.</p>
     <p><b>Automation:</b> every knob and switch can be automated in your app.</p>
   </div>
   <p>New to FONI? Start with <a href="install.html">installing it</a>, then come back here. Questions: <a href="mailto:revolveraudio.skg@gmail.com">revolveraudio.skg@gmail.com</a>.</p>
